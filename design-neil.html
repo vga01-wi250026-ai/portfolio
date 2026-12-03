@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio site</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="image/rogo.png">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/page-flip/dist/css/page-flip.css">
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+
+
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body class="Paper_v2">
+
+<div class="bg_pattern Paper_v2"></div>
+  <div id="stalker"></div>
+
+
+
+<header id="header">
+  <div class="header-left">
+    <a href="index.html">
+      <img src="image/rogo.png" alt="ロゴ" class="logo">
+      <div class="title">Yuki-Nishimaki</div>
+    </a>
+  </div>
+
+  <!-- PC用メニュー -->
+  <nav class="header-nav">
+    <a href="index.html" class="nav-btn text" data-text="Home">Home</a>
+    <a href="design.html" class="nav-btn text" data-text="Design">Design</a>
+    <a href="About.html" class="nav-btn text" data-text="About">About</a>
+  </nav>
+
+  <!-- スマホ用ハンバーガーボタン -->
+  <button class="hamburger" id="hamburger"
+          aria-label="メニューを開く"
+          aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- スマホ用メニュー -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="design.html">Design</a>
+    <a href="About.html">About</a>
+  </nav>
+</header>
+
+<div class="work-card">
+
+
+  <div class="work-top">
+    <div class="work-thumb">
+      <img src="image/ネイル宣チラシ.png" alt="ネイル宣伝サイト">
+    </div>
+
+    <div class="work-info">
+      <div class="design-title">ネイルポリッシュの宣伝バナー</div>
+
+      <ul>
+        <li><span>制作期間</span>2時間</li>
+        <li><span>制作範囲</span>デザイン/画像編集</li>
+        <li><span>ツール</span>Photoshop</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="work-about">
+    <div class="work-title">概要</div>
+    <p>架空のネイルポリッシュ会社「Crea」サイト内で表示されるのトップコート宣伝バナーを作成しました。</p>
+  </div>
+  <div class="work-title">目的</div>
+  <p>
+    ネイルポリッシュを宣伝し購買意欲を高め、売り上げに貢献する。
+    </p>
+
+  <div class="work-title">ターゲット</div>
+  すでにほかの商品を買う予定があり、ほかに何かを買おうとしている人。10代～50代くらいの女性。
+  <div class="work-title">デザインについて</div>
+  商品がトップコートで無色なので色味を抑え、透明感が出るように意識しました。<br>
+  背景を大理石にしたり、ネイルポリッシュのボトルを下に反射させて<br>高級過ぎない
+  高級感を出せるよう工夫しました
+</div>
+
+
+<!-- 大きい画像部分 -->
+<div class="work-card">
+  <div class="work-thumb-large">
+    <img
+      src="image/ネイル宣チラシ.png"
+      alt="ネイルポリッシュ宣伝バナー"
+      class="zoom-image"
+      onclick="openImage(this)"
+    >
+  </div>
+</div>
+
+<div id="image-modal" onclick="closeImage()">
+  <span class="modal-close">×</span>
+  <img id="modal-image" src="" alt="拡大した名刺">
+</div>
+
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">original design</a></li>
+        <li><a href="About.html">About me</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-right">
+      <h2>Contact</h2>
+      <p>
+        nantoka.12@gmeil.com<br>
+        000-111-222
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const stalker = document.getElementById("stalker");
+
+  document.addEventListener("mousemove", (e) => {
+    stalker.style.left = e.clientX + "px";
+    stalker.style.top  = e.clientY + "px";
+  });
+
+
+  const hoverTargets = document.querySelectorAll("a");
+
+  hoverTargets.forEach(el => {
+    el.addEventListener("mouseenter", () => {
+      stalker.classList.add("hover");
+    });
+    el.addEventListener("mouseleave", () => {
+      stalker.classList.remove("hover");
+    });
+  });
+
+});
+
+
+
+</script>
+
+
+<script>
+  function openImage(img) {
+    const modal = document.getElementById("image-modal");
+    const modalImage = document.getElementById("modal-image");
+
+    modalImage.src = img.src;
+    modal.style.display = "flex";
+  }
+
+  function closeImage() {
+    document.getElementById("image-modal").style.display = "none";
+  }
+</script>
+
+<div id="stalker">
+  <span></span>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const hamburger = document.getElementById("hamburger");
+  const mobileNav = document.getElementById("mobile-nav");
+
+  // メニューの開閉
+  hamburger.addEventListener("click", () => {
+
+    hamburger.classList.toggle("active");
+    mobileNav.classList.toggle("active");
+
+    const isOpen = hamburger.classList.contains("active");
+
+    hamburger.setAttribute("aria-expanded", isOpen);
+  });
+
+  // メニューをクリックしたら閉じる
+  const menuLinks = mobileNav.querySelectorAll("a");
+
+  menuLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      mobileNav.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>

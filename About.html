@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio site</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="image/rogo.png">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/page-flip/dist/css/page-flip.css">
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+
+
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body class="Paper_v2">
+
+<div class="bg_pattern Paper_v2"></div>
+  <div id="stalker"></div>
+
+
+
+<header id="header">
+  <div class="header-left">
+    <a href="index.html">
+      <img src="image/rogo.png" alt="ロゴ" class="logo">
+      <div class="title">Yuki-Nishimaki</div>
+    </a>
+  </div>
+
+  <!-- PC用メニュー -->
+  <nav class="header-nav">
+    <a href="index.html" class="nav-btn text" data-text="Home">Home</a>
+    <a href="design.html" class="nav-btn text" data-text="Design">Design</a>
+    <a href="About.html" class="nav-btn text" data-text="About">About</a>
+  </nav>
+
+  <!-- スマホ用ハンバーガーボタン -->
+  <button class="hamburger" id="hamburger"
+          aria-label="メニューを開く"
+          aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- スマホ用メニュー -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="design.html">Design</a>
+    <a href="About.html">About</a>
+  </nav>
+</header>
+
+<h2>About Me</h2>
+
+<div class="about-section">
+  <div class="about-wrapper">
+    <div class="about-img">
+      <img src="image\自画像back.png" alt="自画像">
+    </div>
+    <div class="about-content">
+      <div class="name">にしまき ゆうき</div>
+      <h2>西巻結幸</h2>
+      <div class="about-text">
+       2006年10月3日東京都出身。AB型<br>
+       昔から物作りが好きだったためWEBサイトを制作してみたいと感じ<br>
+       WEBデザインが学べる専門学校へ進学。<br>
+       相手に伝わりやすく、細部までこだわったデザインを心がけています。<br>
+       物作りが好きなので日々学習しながら楽しんで制作課題を行っています。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="skill-About">
+  <div class="skill-About-inner">
+    <h2>Skill</h2>
+    <div class="skill-item">
+      <div class="skill-name">Figma</div>
+      <div class="skill-content">
+        <div class="skill-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>☆</span>
+        </div>
+        <p class="skill-text">ワイヤーフレームなど基本的な操作が可能です。</p>
+        <p class="skill-text">令和7年7月 色彩検定 3級 合格</p>
+      </div>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-name">Photoshop</div>
+      <div class="skill-content">
+        <div class="skill-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>☆</span>
+        </div>
+        <p class="skill-text">レタッチや画像加工・切り抜きなど基本的な操作が可能です。</p>
+      </div>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-name">Illustrator</div>
+      <div class="skill-content">
+        <div class="skill-stars">
+          <span>★</span><span>★</span><span>★</span><span>☆</span><span>☆</span>
+        </div>
+        <p class="skill-text">ポスター・チラシなど基本的な制作が可能です。</p>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">HTML</div>
+      <div class="skill-content">
+        <div class="skill-stars">
+          <span>★</span><span>★</span><span>★</span><span>☆</span><span>☆</span>
+        </div>
+        <p class="skill-text">基本的なWebページ構成のコードを書くことができます。</p>
+        <p class="skill-text">令和8年1月 Webクリエイター能力認定試験 エキスパート 合格</p>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">CSS</div>
+      <div class="skill-content">
+        <div class="skill-stars">
+          <span>★</span><span>★</span><span>★</span><span>☆</span><span>☆</span>
+        </div>
+        <p class="skill-text">レスポンシブ対応など基本的なコードを書くことが可能です</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card-list">
+  <div class="card">
+    <div class="card-head"><img src="image/creative_mono.png" alt="アイデアがあふれるパソコン"></div>
+    <div class="card-body">
+      <div class="card-text-h2">丁寧</div><br>丁寧な制作を心がけ、ユーザビリティに配慮した細部までこだわったデザインを<br>行うよう,こだわっています。
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><img src="image/effort.png" alt="探求"></div>
+    <div class="card-body">
+      <div class="card-text-h2">探求心</div><br>どんなことにも積極的にチャレンジし、学び続ける姿勢を大切にし着実に成長に繋げていけるよう心がけています。
+
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><img src="image/stepup.png" alt="ステップアップ"></div>
+    <div class="card-body">
+      <div class="card-text-h2">努力</div><br>努力を惜しまず、Webデザインに必要な知識や技術の習得に日々取り組んでいます。
+    </div>
+  </div>
+</div>
+
+
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">original design</a></li>
+        <li><a href="About.html">About me</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-right">
+      <h2>Contact</h2>
+      <p>
+        nantoka.12@gmail.com<br>
+        000-111-222
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const stalker = document.getElementById("stalker");
+
+  // マウス追従
+  document.addEventListener("mousemove", (e) => {
+    stalker.style.left = e.clientX + "px";
+    stalker.style.top  = e.clientY + "px";
+  });
+
+  // クリック対象
+  const clickableElements = [
+    "a",
+    "button",
+    "[role='button']",
+    "input",
+    "textarea",
+    "select"
+  ];
+
+  // cursor:pointer の要素もクリック対象に追加
+  document.querySelectorAll("*").forEach(el => {
+    if (getComputedStyle(el).cursor === "pointer") {
+      el.classList.add("js-clickable");
+    }
+  });
+
+  const targets = document.querySelectorAll(
+    clickableElements.join(",") + ", .js-clickable"
+  );
+
+  // hover イベント（★ の span は無視）
+  targets.forEach((target) => {
+    target.addEventListener("mouseenter", (e) => {
+      if (e.target.tagName.toLowerCase() === "span") return;
+      stalker.classList.add("hover");
+    });
+    target.addEventListener("mouseleave", (e) => {
+      if (e.target.tagName.toLowerCase() === "span") return;
+      stalker.classList.remove("hover");
+    });
+  });
+
+  // book 要素
+  const book = document.getElementById("book");
+  if (book) {
+    book.addEventListener("mouseenter", () => {
+      stalker.classList.add("hover");
+    });
+    book.addEventListener("mouseleave", () => {
+      stalker.classList.remove("hover");
+    });
+  }
+
+  // skill-item クリック
+  const items = document.querySelectorAll(".skill-item");
+  items.forEach(item => {
+    item.addEventListener("click", () => {
+      item.classList.toggle("active");
+    });
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const stalker = document.getElementById("stalker");
+
+  document.addEventListener("mousemove", (e) => {
+    stalker.style.left = e.clientX + "px";
+    stalker.style.top  = e.clientY + "px";
+  });
+});
+
+
+$(window).scroll(function () {
+  $('.blur').each(function () {
+    var elemPos = $(this).offset().top,
+        scroll = $(window).scrollTop(),
+        windowHeight = $(window).height();
+
+    if (scroll > elemPos - windowHeight + 150) {
+      $(this).addClass('scrollin');
+    }
+  });
+});
+
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const hamburger = document.getElementById("hamburger");
+  const mobileNav = document.getElementById("mobile-nav");
+
+  // メニューの開閉
+  hamburger.addEventListener("click", () => {
+
+    hamburger.classList.toggle("active");
+    mobileNav.classList.toggle("active");
+
+    const isOpen = hamburger.classList.contains("active");
+
+    hamburger.setAttribute("aria-expanded", isOpen);
+  });
+
+  // メニューをクリックしたら閉じる
+  const menuLinks = mobileNav.querySelectorAll("a");
+
+  menuLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      mobileNav.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
