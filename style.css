@@ -1215,27 +1215,25 @@ footer {
     height: 260px;
   }
 
-  /* カード一覧 */
-  .card-list {
-    width: 100%;
-    padding: 0 50px 0 16px;
-    box-sizing: border-box;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: 30px;
-  }
+  W/* カード一覧 */
+.card-list {
+  width: 100%;
+  padding: 0 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
 
-  .card-list .card {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    flex: none;
-    box-sizing: border-box;
-  }
-
-  .card {
-    flex: 1;
-  }
+.card-list .card {
+  width: 100%;
+  max-width: 350px;
+  min-width: 0;
+  flex: none;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
 
   .card-head {
     height: 220px;
@@ -1249,6 +1247,21 @@ footer {
     box-sizing: border-box;
     overflow-wrap: anywhere;
   }
+
+  /* スマホではカードを縦並びにする */
+@media screen and (max-width: 768px) {
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-list .card {
+    width: 100%;
+    max-width: 350px;
+    flex: none;
+  }
+}
 
   /* ギャラリー */
   .gallery-item {
@@ -1567,4 +1580,49 @@ footer {
 
 
 
+}
+
+
+
+
+/* 動画作品 */
+.movie-section {
+  width: 85%;
+  max-width: 1100px;
+  margin: 80px auto;
+}
+
+.movie-section h2 {
+  margin-bottom: 30px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.movie-item video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+.movie-item p {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* スマホ */
+@media screen and (max-width: 600px) {
+  .movie-section {
+    width: 90%;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
 }
