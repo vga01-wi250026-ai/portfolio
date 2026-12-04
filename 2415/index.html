@@ -1,661 +1,182 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio site</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
-
-  <link rel="icon" href="image/rogo.png">
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/page-flip/dist/css/page-flip.css">
-  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24:15</title>
+    <link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@300;400&display=swap" rel="stylesheet">
 
 
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
+<body>
 
-<body class="Paper_v2">
-
-
-<!-- ローディング画面 -->
-<div id="loading-screen">
-  <div class="loading-content">
-    <img src="image/ローディング画面.gif" alt="Loading" class="loading-gif">
-    <p class="loading-text">Loading...</p>
-  </div>
+<div id="loading">
+    <img src="img/月.png" alt="満月" class="moon">
+    <div class="loading-shooting-star"></div>
 </div>
 
-
-<div class="bg_pattern Paper_v2"></div>
-  <div id="stalker"></div>
-
-
-
-<header id="header">
-  <div class="header-left">
-    <a href="index.html">
-      <img src="image/rogo.png" alt="ロゴ" class="logo">
-      <div class="title">Yuki-Nishimaki</div>
+<div class="pc-bg">
+    <div class="phone-frame">
+<div class="sky"></div>
+   <header class="header">
+    <div class="header-inner">
+        <div class="header-content">
+    <a href="#top" class="logo-link">
+        <h1>24:15</h1>
     </a>
-  </div>
+</div>
 
-  <!-- PC用メニュー -->
-  <nav class="header-nav">
-    <a href="index.html" class="nav-btn text" data-text="Home">Home</a>
-    <a href="design.html" class="nav-btn text" data-text="Design">Design</a>
-    <a href="About.html" class="nav-btn text" data-text="About">About</a>
-  </nav>
-
-  <!-- スマホ用ハンバーガーボタン -->
-  <button class="hamburger" id="hamburger"
-          aria-label="メニューを開く"
-          aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
-  <!-- スマホ用メニュー -->
-  <nav class="mobile-nav" id="mobile-nav">
-    <a href="index.html">Home</a>
-    <a href="design.html">Design</a>
-    <a href="About.html">About</a>
-  </nav>
+        <div class="header-content2">
+             <a href="#access">出店場所</a>
+        </div>
+    </div>
 </header>
+  <section class="hero" id="top">
+    <div class="hero-content">
 
+        <div class="shop-title">
+            <h1>24:15</h1>
+            <p>ニジュウヨン・ジュウゴ</p>
+        </div>
 
-<div class="wrapper">
-  <canvas id="canvas"></canvas>
+        <div class="vertical-copy">
+            <p class="copy1">今日を頑張った自分たちへの、</p>
+            <p class="copy2">小さなご褒美。</p>
+        </div>
 
-  <div class="hero-title">
-    Portfolio<br>site
-  </div>
-
-  <div class="scroll-arrow">
-    <span></span>
-    <span></span>
-  </div>
-</div>
-
-<h2>original design</h2>
-
-
-
-<div id="book" class="book"></div>
-<div id="page-indicator">
-  <div id="page-dots"></div>
-</div>
-
-
-<div class="more-btn-wrapper">
-    <a href="design.html" class="more-btn">More</a>
-  </div>
-<div class="scroll-space">
-<section class="about container">
-  <h2 class="about-title">About me</h2>
-
-  <div class="about-wrapper">
-    <div class="about-img">
-      <img src="image\自画像back.png" alt="自画像">
     </div>
-
-    <div class="about-text">
-      <div class="about-text-item">
-        <span class="label">名前</span>
-        <span class="value">西巻結幸</span>
-      </div>
-      <div class="about-text-item">
-        <span class="label">生年月日</span>
-        <span class="value">2006年10月3日</span>
-      </div>
-      <div class="about-text-item">
-        <span class="label">血液型</span>
-        <span class="value">AB型</span>
-      </div>
-      <div class="about-text-item">
-        <span class="label">出身地</span>
-        <span class="value">東京</span>
-      </div>
-      <div class="about-text-item">
-        <span class="label">趣味</span>
-        <span class="value">読書／アニメ鑑賞</span>
-      </div>
-
-      <p class="about-description">
-        昔からなにか作るのが好きで、幼少期は折り紙や塗り絵など常に何かを作っていました。<br>
-        相手に伝わりやすく、細部までこだわったデザインを心がけています。<br>
-        物作りが好きなので楽しんでWEB制作を行っています。
-      </p>
-    </div>
-  </div>
 </section>
 
-<div class="more-btn-wrapper">
-  <a href="About.html" class="more-btn">More</a>
-</div>
 
-<section class="skill-container">
-  <h2>skill</h2>
+<section class="open-section">
 
-  <div class="skill-about-text-item skill-design">
-    <div class="skill-left">
-      <span class="skill-label">design</span>
+    <div class="time fade-up delay1" id="current-time">
+        <span>00</span>
+        <span class="colon">:</span>
+        <span>00</span>
     </div>
-    <div class="skill-tags">
-      <span class="skill-icon">
-    figma
-   </span>
 
-      <span class="skill-icon">
-    Illustrator
-   </span>
+    <h2 class="fade-up delay2" id="shop-status">OPEN</h2>
 
-      <span class="skill-icon">
-    Photoshop
-   </span>
-    </div>
-  </div>
-
-  <div class="skill-about-text-item skill-coding">
-    <div class="skill-left">
-      <span class="skill-label">coding</span>
-    </div>
-    <div class="skill-tags">
-      <span>HTML</span>
-      <span>CSS</span>
-    </div>
-  </div>
+    <p class="description fade-up delay3">
+        真夜中にだけ現れる、<br>
+        移動式の夜パフェ専門店
+    </p>
 
 </section>
 
-<div class="more-btn-wrapper">
-  <a href="About.html" class="more-btn">More</a>
-</div>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-left">
-      <ul class="footer-menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="design.html">original design</a></li>
-        <li><a href="About.html">About me</a></li>
-      </ul>
+    <!-- MENU -->
+     <section class="menu-section">
+         <h2 class="section-title">MENU</h2>
+
+         <div class="menu-item">
+
+            <div class="menu-image">
+                <img src="img/さくら.jpeg" alt="さくらパフェ">
+                <div class="sold-out">SOLD OUT</div>
+            </div>
+                <div class="menu-text-box">
+                 <h3>桜苺う、春の夜の夢</h3>
+                 <p> 季節限定。ふんわりと桜が香る、 軽やかな口どけ。 </p>
+                </div>
+             </div>
+
+              <div class="menu-item">
+
+                <div class="menu-image">
+                    <img src="img/いちご.jpeg" alt="苺とピスタチオのパフェ">
+                    <div class="sold-out">SOLD OUT</div>
+                </div>
+                <div class="menu-text-box">
+                    <h3>苺とピスタチオの真夜中パフェ</h3>
+                    <p> 甘酸っぱい苺と濃厚なピスタチオ。 一口目から心をつかまれる特別な味わい。
+                    </p>
+                </div>
+             </div>
+
+             <div class="menu-item">
+
+                        <div class="menu-image">
+                            <img src="img/シャインマスカットといちじく.jpeg" alt="イチジクとキャラメルパフェ">
+                            <div class="sold-out">SOLD OUT</div>
+                        </div>
+                        <div class="menu-text-box">
+                            <h3>月夜のイチジクとキャラメル</h3>
+                            <p class="no" id="access">キャラメリゼした香ばしさが 大人の夜を演出します。
+                            </p>
+                        </div>
+                    </div>
+     </section>
+    <!-- MAP -->
+<section class="map-section">
+
+    <div class="map-card">
+
+        <h3>本日の出店場所</h3>
+
+        <div class="map-box">
+           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.827541314713!2d139.75958004979896!3d35.70586130209306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188daee2336ac7%3A0xcf29a945b309301c!2z5p2x5Lqs5Yy755mC56eY5pu45q2v56eR6KGb55Sf77yGSVTlsILploDlrabmoKE!5e0!3m2!1sja!2sjp!4v1784105496643!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+
+        <div class="info-box">
+        <img src="img/地図マーカーのフリー素材5.png" alt="住所" class="info-icon">
+        <span>東京都文京区本郷3丁目23-16</span>
     </div>
 
-    <div class="footer-right">
-      <h2>Contact</h2>
-      <p>
-        nantoka.12@gmail.com<br>
-        000-111-222
-      </p>
+    <div class="info-box">
+        <img src="img/time_24.png" alt="営業時間" class="info-icon">
+        <span>21:00 ～ 2:00頃</span>
     </div>
-  </div>
+
+</section>
+
+    <!-- MESSAGE -->
+    <section class="message-section">
+
+    <h2>【店主からのメッセージ】</h2>
+
+    <p class="message-text">
+        <span>夜中にふと甘いものが<br>
+        <span>恋しくなった時、<br></span>
+        <span>コンビニじゃなくて、<br></span>
+        <span>少しだけ特別なものが欲しい。<br></span>
+        <span>そんなあなたの夜に<br></span>
+        <span>寄り添いたくて、<br></span>
+        <span>キッチンカーを走らせています。</span>
+    </p>
+
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+
+    <div class="footer-text">
+        <p>移動式夜パフェ専門店</p>
+        <h3>24:15（ニジュウヨン・ジュウゴ）</h3>
+        <p>03-1234-5678</p>
+        <p>ご予約はSNSからお願いいたします。</p>
+    </div>
+
+    <div class="footer-sns">
+        <a href="https://www.instagram.com/sanko_med_tokyo/">
+            <img src="img/icon-instagram.png" alt="Instagram">
+        </a>
+    </div>
+
 </footer>
 
+    </div> <!-- phone-frame -->
+</div> <!-- pc-bg -->
 
+<script src="script.js"></script>
 
-<script>
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  const book = document.getElementById("book");
-  const dotsContainer = document.getElementById("page-dots");
-
-  const pageFlip = new St.PageFlip(book, {
-    width: 600,
-    height: 400,
-    size: "stretch",
-    minWidth: 300,
-    maxWidth: 1400,
-    minHeight: 200,
-    maxHeight: 900,
-    showCover: false,
-  });
-
-  pageFlip.loadFromImages([
-    "image/カフェサイトヒーロービュー.png",
-    "image/2415スマホビュー.png",
-    "image/ポートフォリオ.png",
-    "image/ネイル宣チラシ.png",
-    "image/ネイルショップチラシ.jpg",
-    "image/未来の世界.jpg",
-    "image/学生向け 合同就活セミナー.jpg",
-    "image/名刺.png"
-  ]);
-
-  function createDots() {
-    const totalSpreads = Math.ceil(pageFlip.getPageCount() / 2);
-    dotsContainer.innerHTML = "";
-
-    for (let i = 0; i < totalSpreads; i++) {
-      const dot = document.createElement("span");
-
-      dot.addEventListener("click", () => {
-        pageFlip.flip(i * 2);
-      });
-
-      dotsContainer.appendChild(dot);
-    }
-  }
-
-  function updateDots() {
-    const pageIndex = pageFlip.getCurrentPageIndex();
-    const spread = Math.floor(pageIndex / 2);
-
-    [...dotsContainer.children].forEach((dot, i) => {
-      dot.classList.toggle("active", i === spread);
-    });
-  }
-
-  setTimeout(() => {
-    createDots();
-    updateDots();
-  }, 500);
-
-  pageFlip.on("flip", () => {
-    updateDots();
-  });
-
-});
-
-
-  const stalker = document.getElementById("stalker");
-
-  document.addEventListener("mousemove", (e) => {
-    stalker.style.left = e.clientX + "px";
-    stalker.style.top  = e.clientY + "px";
-  });
-
-
-
-  const clickableSelectors = [
-    "a",
-    "button",
-    "[role='button']",
-    "input",
-    "textarea",
-    "select"
-  ];
-
-  document.querySelectorAll("*").forEach(el => {
-    if (getComputedStyle(el).cursor === "pointer") {
-      el.classList.add("js-clickable");
-    }
-  });
-
-  const hoverTargets = document.querySelectorAll(
-    clickableSelectors.join(",") + ", .js-clickable"
-  );
-
-  hoverTargets.forEach(el => {
-    el.addEventListener("mouseenter", () => {
-      stalker.classList.add("hover");
-    });
-    el.addEventListener("mouseleave", () => {
-      stalker.classList.remove("hover");
-    });
-  });
-
-
-
-  book.addEventListener("mouseenter", () => {
-    stalker.classList.add("hover");
-  });
-
-  book.addEventListener("mouseleave", () => {
-    stalker.classList.remove("hover");
-  });
-</script>
-
-
-<script>
-
-
-
-const wrapper = document.querySelector('.wrapper');
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-
-
-function resize() {
-  const rect = wrapper.getBoundingClientRect();
-  canvas.width = rect.width;
-  canvas.height = rect.height;
-}
-
-
-resize();
-window.addEventListener('resize', resize);
-
-
-
-const isSP = window.matchMedia('(max-width: 500px)').matches;
-
-const BOOK_NUM = isSP ? 15 : 20;
-const TEXT_NUM = 8;
-const SIZE = isSP ? 150 : 220;
-const GRAVITY = 0.3;
-
-const texts = [
-  'Yuki Nishimaki',
-  'Portfolio',
-  'Design',
-  'Coding',
-];
-
-
-
-const pointer = { x: 0, y: 0, prevX: 0, prevY: 0, holding: null };
-
-
-
-
-const books = [];
-const textItems = [];
-
-
-
-function getPos(e) {
-  const rect = canvas.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  return { x, y };
-}
-
-
-
-function onDown(e) {
-  e.preventDefault();
-  const pos = getPos(e);
-  pointer.x = pointer.prevX = pos.x;
-  pointer.y = pointer.prevY = pos.y;
-
-  const targets = [...textItems, ...books];
-  for (let i = targets.length - 1; i >= 0; i--) {
-    const t = targets[i];
-    if (t.hit(pos.x, pos.y)) {
-      pointer.holding = t;
-      t.vx = t.vy = 0;
-      t.isResting = false;
-      break;
-    }
-  }
-}
-
-function onMove(e) {
-  if (!pointer.holding) return;
-  const pos = getPos(e);
-  pointer.holding.vx = (pos.x - pointer.prevX) * 0.7;
-  pointer.holding.vy = (pos.y - pointer.prevY) * 0.7;
-  pointer.holding.x = pos.x;
-  pointer.holding.y = pos.y;
-  pointer.prevX = pos.x;
-  pointer.prevY = pos.y;
-}
-
-function onUp() {
-  pointer.holding = null;
-}
-
-canvas.addEventListener('pointerdown', onDown);
-canvas.addEventListener('pointermove', onMove);
-window.addEventListener('pointerup', onUp);
-
-
-/* 本の画像 */
-const img = new Image();
-img.src = 'image/本1.png';
-
-let imageLoaded = false;
-let loadingFinished = false;
-let animationStarted = false;
-
-// 本が降ってくる演出を開始
-function startFallingBooks() {
-  if (!imageLoaded || !loadingFinished || animationStarted) return;
-
-  animationStarted = true;
-  init();
-  animate();
-}
-
-// 本の画像が読み込まれたら準備完了
-img.onload = () => {
-  imageLoaded = true;
-  startFallingBooks();
-};
-
-/* ローディング画面 */
-const loadingScreen = document.getElementById("loading-screen");
-
-setTimeout(() => {
-  loadingScreen.classList.add("is-hidden");
-
-  setTimeout(() => {
-    loadingScreen.remove();
-
-    // ローディング画面が消えてから本を降らせる
-    loadingFinished = true;
-    startFallingBooks();
-
-  }, 800);
-
-}, 3800);
-
-
-
-
-class Book {
-  constructor() {
-    this.radius = SIZE / 2;
-    this.x = this.radius + Math.random() * (canvas.width - this.radius * 2);
-    this.y = -this.radius;
-    this.vx = (Math.random() - 0.5) * 2;
-    this.vy = 3;
-    this.rotation = Math.random() * Math.PI * 2;
-    this.rotateSpeed = (Math.random() - 0.5) * 0.02;
-    this.isResting = false;
-  }
-
-  hit(x, y) {
-    return Math.hypot(this.x - x, this.y - y) < this.radius;
-  }
-
-  update() {
-    if (pointer.holding === this || this.isResting) {
-      this.draw();
-      return;
-    }
-
-    this.vy += GRAVITY;
-    this.x += this.vx;
-    this.y += this.vy;
-    this.rotation += this.rotateSpeed;
-
-    if (this.x < this.radius) {
-      this.x = this.radius;
-      this.vx *= -0.5;
-    }
-    if (this.x > canvas.width - this.radius) {
-      this.x = canvas.width - this.radius;
-      this.vx *= -0.5;
-    }
-
-    if (this.y + this.radius >= canvas.height) {
-      this.y = canvas.height - this.radius;
-      this.vx *= 0.7;
-      if (Math.abs(this.vy) > 1.5) this.vy *= -0.25;
-      else {
-        this.vy = 0;
-        this.rotateSpeed = 0;
-        this.isResting = true;
-      }
-    }
-
-    this.draw();
-  }
-
-  draw() {
-    ctx.save();
-    ctx.translate(this.x, this.y);
-    ctx.rotate(this.rotation);
-    ctx.drawImage(img, -this.radius, -this.radius, this.radius * 2, this.radius * 2);
-    ctx.restore();
-  }
-}
-
-
-class TextItem {
-  constructor(text) {
-    this.text = text;
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height * 0.4;
-    this.vx = (Math.random() - 0.5) * 2;
-    this.vy = 2;
-    this.isResting = false;
-  }
-
-  hit(x, y) {
-    ctx.font = 'bold 24px serif';
-    const w = ctx.measureText(this.text).width;
-    return x > this.x - w / 2 && x < this.x + w / 2 && y > this.y - 20 && y < this.y + 20;
-  }
-
-  update() {
-    if (pointer.holding === this || this.isResting) {
-      this.draw();
-      return;
-    }
-
-    this.vy += GRAVITY;
-    this.x += this.vx;
-    this.y += this.vy;
-
-    if (this.x < 20 || this.x > canvas.width - 20) this.vx *= -0.5;
-    if (this.y > canvas.height - 20) {
-      this.y = canvas.height - 20;
-      this.vx = 0;
-      this.vy = 0;
-      this.isResting = true;
-    }
-
-    this.draw();
-  }
-
-  draw() {
-    ctx.save();
-    ctx.fillStyle = '#000';
-    ctx.font = 'bold 24px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(this.text, this.x, this.y);
-    ctx.restore();
-  }
-}
-
-
-
-function init() {
-  books.length = 0;
-  textItems.length = 0;
-  for (let i = 0; i < BOOK_NUM; i++) books.push(new Book());
-  texts.slice(0, TEXT_NUM).forEach(t => textItems.push(new TextItem(t)));
-}
-
-
-
-function animate() {
-  const rect = wrapper.getBoundingClientRect();
-  if (rect.bottom > 0 && rect.top < window.innerHeight) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    books.forEach(b => b.update());
-    textItems.forEach(t => t.update());
-  }
-  requestAnimationFrame(animate);
-}
-</script>
-
-
-<script>
-const arrow = document.querySelector('.scroll-arrow');
-let idleTimer;
-const IDLE_TIME = 3000;
-
-
-function resetIdleTimer() {
-  arrow.classList.remove('is-attention');
-  clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => {
-    arrow.classList.add('is-attention');
-  }, IDLE_TIME);
-}
-
-canvas.addEventListener('pointerdown', resetIdleTimer);
-canvas.addEventListener('pointermove', resetIdleTimer);
-window.addEventListener('pointerup', resetIdleTimer);
-
-
-resetIdleTimer();
-
-
-arrow.addEventListener('click', () => {
-  window.scrollBy({
-    top: window.innerHeight,
-    left: 0,
-    behavior: 'smooth'
-  });
-});
-
-$(window).scroll(function (){
-	$('.blur').each(function(){
-		var elemPos = $(this).offset().top,
-		scroll = $(window).scrollTop(),
-		windowHeight = $(window).height();
-
-			if (scroll > elemPos - windowHeight + 150){
-				$(this).addClass('scrollin');
-			}
-	});
-});
-</script>
-
-
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-  const hamburger = document.getElementById("hamburger");
-  const mobileNav = document.getElementById("mobile-nav");
-
-  // メニューの開閉
-  hamburger.addEventListener("click", () => {
-
-    hamburger.classList.toggle("active");
-    mobileNav.classList.toggle("active");
-
-    const isOpen = hamburger.classList.contains("active");
-
-    hamburger.setAttribute("aria-expanded", isOpen);
-  });
-
-  // メニューをクリックしたら閉じる
-  const menuLinks = mobileNav.querySelectorAll("a");
-
-  menuLinks.forEach(link => {
-    link.addEventListener("click", () => {
-      hamburger.classList.remove("active");
-      mobileNav.classList.remove("active");
-      hamburger.setAttribute("aria-expanded", "false");
-    });
-  });
-
-});
-</script>
+</body>
+</html>
