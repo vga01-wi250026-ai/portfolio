@@ -269,7 +269,7 @@ header {
   width: 220px;
   height: 320px;
   flex-shrink: 0;
-  MARGIN-BOTTOM: 50px;
+  margin-bottom: 50px;
 }
 
 .about-img img {
