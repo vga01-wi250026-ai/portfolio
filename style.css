@@ -282,6 +282,11 @@ header {
 .about-img img:hover {
   transform: scale(1.05);
 }
+
+.about-text p {
+  margin-bottom: 100px;
+}
+
 .about-text-item {
   display: flex;
   align-items: center;
@@ -610,14 +615,13 @@ white-space: nowrap;
 
 .work-title {
   font-size: 24px;
-  margin-bottom: 4px;
 }
 
 .work-about p {
   font-size: 18px;
   line-height: 1.8;
   display: block;
-  white-space: pre-line;
+
 }
 
 /* 大きな作品画像 */
@@ -1215,14 +1219,19 @@ footer {
     height: 260px;
   }
 
-  W/* カード一覧 */
+  /* スマホ表示：カードを縦並び・中央揃え */
 .card-list {
   width: 100%;
+  max-width: 100%;
   padding: 0 16px;
+  margin: 0 auto 100px;
   box-sizing: border-box;
+
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
   align-items: center;
+  justify-content: center;
   gap: 30px;
 }
 
@@ -1230,38 +1239,36 @@ footer {
   width: 100%;
   max-width: 350px;
   min-width: 0;
-  flex: none;
+  flex: 0 1 auto;
   margin: 0 auto;
   box-sizing: border-box;
 }
 
-  .card-head {
-    height: 220px;
-  }
-
-  .card-list .card:last-child .card-head img {
-    margin: 0 auto;
-  }
-
-  .card-body {
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-  }
-
-  /* スマホではカードを縦並びにする */
-@media screen and (max-width: 768px) {
-  .card-list {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .card-list .card {
-    width: 100%;
-    max-width: 350px;
-    flex: none;
-  }
+.card-list .card-head {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
 }
+
+.card-list .card-head img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-list .card:last-child .card-head img {
+  margin: 0 auto;
+}
+
+.card-list .card-body {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+
 
   /* ギャラリー */
   .gallery-item {
@@ -1624,5 +1631,20 @@ footer {
   .movie-grid {
     grid-template-columns: 1fr;
     gap: 25px;
+  }
+}
+
+
+
+@media screen and (max-width: 600px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
   }
 }
