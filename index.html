@@ -21,7 +21,7 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 
-<body class="Paper_v2">
+<body class="Paper_v2" >
 
 
 <!-- ローディング画面 -->
@@ -84,7 +84,7 @@
   </div>
 </div>
 
-<h2>original design</h2>
+<h2 >original design</h2>
 
 
 
@@ -656,6 +656,88 @@ document.addEventListener("DOMContentLoaded", () => {
       hamburger.setAttribute("aria-expanded", "false");
     });
   });
+
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ヘッダー・フッターなどを除いた直下のコンテンツを取得
+    const contentElements = [...document.body.children].filter(element => {
+    return !element.matches(
+        "header, footer, script, #loading-screen, .bg_pattern, #stalker"
+    );
+});
+
+// skillも個別にフェードイン対象にする
+const skill = document.querySelector(".skill-container");
+
+if (skill) {
+    contentElements.push(skill);
+}
+
+    // それぞれにフェードインを設定
+    contentElements.forEach(element => {
+        element.classList.add("fade-in");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    contentElements.forEach(element => {
+        observer.observe(element);
+    });
+
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ヘッダー・フッターなどを除いた直下のコンテンツを取得
+    const contentElements = [...document.body.children].filter(element => {
+    return !element.matches(
+        "header, footer, script, #loading-screen, .bg_pattern, #stalker"
+    );
+});
+
+// skillも個別にフェードイン対象にする
+const skill = document.querySelector(".skill-container");
+
+if (skill) {
+    contentElements.push(skill);
+}
+
+    // それぞれにフェードインを設定
+    contentElements.forEach(element => {
+        element.classList.add("fade-in");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    contentElements.forEach(element => {
+        observer.observe(element);
+    });
 
 });
 </script>
