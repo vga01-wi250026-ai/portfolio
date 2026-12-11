@@ -1603,7 +1603,6 @@ footer {
 }
 
 
-
 }
 
 
@@ -1670,13 +1669,12 @@ footer {
 
 /* スクロールでふわっと表示 */
 .fade-in {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-/* 表示されたとき */
 .fade-in.show {
-  opacity: 1;
-  transform: translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
