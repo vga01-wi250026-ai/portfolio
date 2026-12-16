@@ -1679,6 +1679,28 @@ footer {
     transform: translateY(0);
 }
 
+/* 動画作品だけのスライドアニメーション */
+.movie-section .movie-item {
+    opacity: 0;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+/* 1番目・3番目：左から */
+.movie-section .movie-item:nth-child(odd) {
+    transform: translateX(-100px);
+}
+
+/* 2番目：右から */
+.movie-section .movie-item:nth-child(even) {
+    transform: translateX(100px);
+}
+
+/* 表示されたら元の位置へ */
+.movie-section .movie-item.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 
 /* 戻るボタン */
 .back-button {

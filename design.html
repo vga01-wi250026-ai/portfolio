@@ -385,29 +385,24 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-
 <script>
-document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", () => {
 
-    // ヘッダー・フッターなどを除いた直下のコンテンツを取得
+    // ヘッダー・フッターなどを除いた直下のコンテンツ
     const contentElements = [...document.body.children].filter(element => {
-    return !element.matches(
-        "header, footer, script, #loading-screen, .bg_pattern, #stalker"
-    );
-});
-
-// skillも個別にフェードイン対象にする
-const skill = document.querySelector(".skill-container");
-
-if (skill) {
-    contentElements.push(skill);
-}
-
-    // それぞれにフェードインを設定
-    contentElements.forEach(element => {
-        element.classList.add("fade-in");
+        return !element.matches(
+            "header, footer, script, #loading-screen, .bg_pattern, #stalker, .movie-section"
+        );
     });
 
+    // skillも個別にフェードイン対象にする
+    const skill = document.querySelector(".skill-container");
+
+    if (skill) {
+        contentElements.push(skill);
+    }
+
+    // 通常のフェードイン
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -420,7 +415,28 @@ if (skill) {
     });
 
     contentElements.forEach(element => {
+        element.classList.add("fade-in");
         observer.observe(element);
+    });
+
+    // 動画だけ個別に左右から表示
+    const movieItems = document.querySelectorAll(
+        ".movie-section .movie-item"
+    );
+
+    const movieObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                movieObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    movieItems.forEach(item => {
+        movieObserver.observe(item);
     });
 
 });
