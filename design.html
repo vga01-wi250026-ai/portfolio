@@ -127,6 +127,62 @@
   </div>
 </div>
 
+
+<!-- サムネイルナビゲーション -->
+<div class="thumbnail-nav">
+
+  <button class="thumbnail-arrow" id="thumbPrev" type="button" aria-label="前へ">
+    &#10094;
+  </button>
+
+  <div class="thumbnail-window" id="thumbnailWindow">
+    <div class="thumbnail-list">
+
+      <button class="thumbnail-item" type="button" data-index="0">
+        <img src="image/カフェサイトヒーロービュー.png" alt="カフェサイト">
+      </button>
+
+      <button class="thumbnail-item" type="button" data-index="1">
+        <img src="image/2415スマホビュー.png" alt="夜パフェサイト">
+      </button>
+
+      <button class="thumbnail-item" type="button" data-index="2">
+        <img src="image/ポートフォリオ.png" alt="ポートフォリオ">
+      </button>
+
+      <button class="thumbnail-item" type="button" data-index="3">
+        <img src="image/ネイル宣チラシ.png" alt="ネイル宣伝チラシ">
+      </button>
+
+      <button class="thumbnail-item" type="button" data-index="4">
+        <img src="image/ネイルショップチラシ.jpg" alt="ネイルショップチラシ">
+      </button>
+
+      <button class="thumbnail-item" type="button" data-index="5">
+        <img src="image/HAMA宣伝チラシ.png" alt="横浜スタンプラリー">
+      </button>
+
+      <button class="thumbnail-item" type="button" data-index="6">
+        <img src="image/未来の世界.jpg" alt="未来の世界">
+      </button>
+
+      <button class="thumbnail-item" type="button" data-index="7">
+        <img src="image/学生向け 合同就活セミナー.jpg" alt="合同就活セミナー">
+      </button>
+
+      <button class="thumbnail-item" type="button" data-index="8">
+        <img src="image/名刺.png" alt="名刺">
+      </button>
+
+    </div>
+  </div>
+
+  <button class="thumbnail-arrow" id="thumbNext" type="button" aria-label="次へ">
+    &#10095;
+  </button>
+
+</div>
+
 <!-- 動画作品 -->
 <section class="movie-section">
   <h2>Movie / Video</h2>
@@ -209,7 +265,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 自動スクロール
 function autoScroll() {
-  if (!isDragging) {
+
+  const pauseUntil = Number(wrap.dataset.pauseUntil || 0);
+
+  if (!isDragging && Date.now() > pauseUntil) {
     wrap.scrollLeft += 1;
   }
 
@@ -219,7 +278,6 @@ function autoScroll() {
 
   requestAnimationFrame(autoScroll);
 }
-
 requestAnimationFrame(autoScroll);
 
   // ドラッグ開始
@@ -438,6 +496,93 @@ document.addEventListener("DOMContentLoaded", () => {
     movieItems.forEach(item => {
         movieObserver.observe(item);
     });
+
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const thumbnailWindow = document.getElementById("thumbnailWindow");
+    const thumbnailItems = document.querySelectorAll(".thumbnail-item");
+    const prevButton = document.getElementById("thumbPrev");
+    const nextButton = document.getElementById("thumbNext");
+
+    const mainWrap = document.getElementById("scrollWrap");
+    const mainList = document.getElementById("scrollList");
+
+    if (!thumbnailWindow || !mainWrap || !mainList) return;
+
+    // メインスライドショーの最初の9作品
+    const mainItems = Array.from(
+        mainList.querySelectorAll(".gallery-item")
+    ).slice(0, 9);
+
+    // 選択中のサムネイル
+    function selectThumbnail(index) {
+
+        const target = mainItems[index];
+        const thumbnail = thumbnailItems[index];
+
+        if (!target || !thumbnail) return;
+
+        // 上のスライドショーを一時停止
+        mainWrap.dataset.pauseUntil = Date.now() + 1000;
+
+        // 上の作品を中央に移動
+        const mainPosition =
+            target.offsetLeft -
+            (mainWrap.clientWidth - target.offsetWidth) / 2;
+
+        mainWrap.scrollTo({
+            left: mainPosition,
+            behavior: "smooth"
+        });
+
+        // 選択中の枠を変更
+        thumbnailItems.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        thumbnail.classList.add("active");
+
+        // 下のサムネイルを中央に移動
+        const thumbPosition =
+            thumbnail.offsetLeft -
+            (thumbnailWindow.clientWidth - thumbnail.offsetWidth) / 2;
+
+        thumbnailWindow.scrollTo({
+            left: thumbPosition,
+            behavior: "smooth"
+        });
+    }
+
+    // サムネイルをクリック
+    thumbnailItems.forEach((thumbnail, index) => {
+        thumbnail.addEventListener("click", () => {
+            selectThumbnail(index);
+        });
+    });
+
+    // 左矢印
+    prevButton.addEventListener("click", () => {
+        thumbnailWindow.scrollBy({
+            left: -200,
+            behavior: "smooth"
+        });
+    });
+
+    // 右矢印
+    nextButton.addEventListener("click", () => {
+        thumbnailWindow.scrollBy({
+            left: 200,
+            behavior: "smooth"
+        });
+    });
+
+    // 最初の作品を選択状態にする
+    selectThumbnail(0);
 
 });
 </script>

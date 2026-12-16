@@ -1733,3 +1733,114 @@ footer {
 .back-button:hover::before {
     width: 100%;
 }
+
+
+/* サムネイルナビゲーション */
+.thumbnail-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 20px auto 60px;
+}
+
+/* サムネイルの表示範囲 */
+.thumbnail-window {
+    width: 330px;
+    overflow: hidden;
+}
+
+/* サムネイルを横並びにする */
+.thumbnail-list {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    padding: 0 120px;
+    box-sizing: content-box;
+}
+
+/* サムネイル画像 */
+.thumbnail-item {
+    flex: 0 0 90px;
+    width: 90px;
+    height: 60px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: 0.3s;
+}
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* 選択中・マウスを乗せたとき */
+.thumbnail-item:hover,
+.thumbnail-item.active {
+    opacity: 1;
+}
+
+.thumbnail-item.active {
+    outline: 2px solid #e74747;
+    outline-offset: 3px;
+}
+
+/* 左右の矢印 */
+.thumbnail-arrow {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+    color: #333;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+.thumbnail-arrow:hover {
+    color: #e74747;
+}
+
+/* スマホ */
+@media screen and (max-width: 600px) {
+    .thumbnail-window {
+        width: 270px;
+    }
+
+    .thumbnail-item {
+        flex-basis: 75px;
+        width: 75px;
+        height: 50px;
+    }
+
+    .thumbnail-nav {
+        gap: 8px;
+    }
+
+     .thumbnail-list {
+        padding: 0 97.5px;
+    }
+}
+
+.thumbnail-arrow {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.thumbnail-window {
+    position: relative;
+    z-index: 5;
+}
+
+.thumbnail-item {
+    position: relative;
+    z-index: 6;
+    pointer-events: auto;
+}
